@@ -1,0 +1,5 @@
+check: /usr/local/bin/node --test
+test_paths:
+  - "**/*.test.js"
+test_commands:
+  - /usr/local/bin/node --test

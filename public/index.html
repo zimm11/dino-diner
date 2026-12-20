@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6df">
+  <title>Pax’s Dino Diner</title>
+  <link rel="icon" href="/pax.webp">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="mascot"><img src="/pax.webp" alt="Pax the Paxysaurus Rex"></div>
+    <div>
+      <h1><em>Pax’s</em> Dino Diner</h1>
+      <p>Lunch is ready! Serve each dinosaur their favorite food.</p>
+    </div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <h2><svg aria-hidden="true"><use href="/icons.svg#bell"/></svg> Lunch service</h2>
+      <span id="count" role="status">Opening…</span>
+      <button id="reset" disabled>
+        <svg aria-hidden="true"><use href="/icons.svg#reset"/></svg> Reset tables
+      </button>
+    </div>
+    <div id="error" role="alert" hidden>
+      Couldn’t reach the kitchen. <button id="retry">Reload tables</button>
+    </div>
+    <noscript>Turn on JavaScript to serve lunch.</noscript>
+    <div id="tables"></div>
+    <template id="table">
+      <article>
+        <div class="portrait">
+          <div class="ticket"><span class="number"></span><span class="status"></span></div>
+          <div class="dino"></div>
+        </div>
+        <h3></h3>
+        <p class="species"></p>
+        <button class="serve">
+          <svg aria-hidden="true"><use/></svg><span></span>
+        </button>
+      </article>
+    </template>
+  </main>
+  <footer>
+    <span>DinoPax <b>×</b> DinoLine</span>
+    <nav aria-label="Developer resources">
+      <button id="guide"><svg aria-hidden="true"><use href="/icons.svg#book"/></svg> Quickstart</button>
+      <a href="/api/dinosaurs"><svg aria-hidden="true"><use href="/icons.svg#code"/></svg> REST API</a>
+    </nav>
+  </footer>
+  <dialog aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="Close quickstart">×</button></form>
+    <h2 id="guide-title">Try the quickstart</h2>
+    <ol>
+      <li><strong>Serve a meal.</strong> Reload the page. Your diner remembers who ate, even after a restart.</li>
+      <li><strong>Find the hungry guests.</strong> Open the <a href="/api/dinosaurs">REST API</a>. Look for <code>"fed": false</code>.</li>
+      <li><strong>Give DinoLine the issue.</strong> Follow the README to set up your external project. Copy the upstream issue URL for “Add a Hungry only filter to the diner” and use it in place of <code>URL</code>.
+        <pre>dinoline plan dino-diner --issue URL</pre>
+      </li>
+      <li><strong>Review your fork.</strong> Check that the filter hides a guest as soon as you serve them. Keep the draft on your own fork so everyone can try the same issue.</li>
+    </ol>
+  </dialog>
+</body>
+</html>
