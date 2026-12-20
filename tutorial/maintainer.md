@@ -1,22 +1,7 @@
-# Host the exercise
+# Maintain the exercise
 
-The upstream needs to be a public, forkable GitHub repository named `dino-diner` with Issues enabled. Use the reviewed starter commit as the tip of `main`. Choose an organization or an account other than the one doing the tutorial. The learner needs a free same-name fork destination.
+[Issue #1](https://github.com/zimm11/dino-diner/issues/1) is the shared exercise. Keep it open, unassigned and stable. If it closes, reopen it so the link in the quickstart keeps working. The [original issue body](hungry-only.md) is saved here for reference.
 
-After reviewing and publishing the starter, set `upstream` to its actual GitHub name and check for an existing issue from the repository root.
+Keep Issues and public forking enabled on `zimm11/dino-diner`. Leave upstream pull requests disabled. Each tester needs a separate GitHub account with a same-name personal fork and should push and review changes there.
 
-```sh
-upstream=OWNER/dino-diner
-gh issue list --repo "$upstream" --state all --search 'in:title "Hungry only"'
-```
-
-If the issue already exists, use the existing one and reopen it if necessary. Otherwise, review the [issue body](hungry-only.md) and create it once.
-
-```sh
-gh issue create --repo "$upstream" \
-  --title "Add a Hungry only filter to the diner" \
-  --body-file tutorial/hungry-only.md
-```
-
-Share the returned URL with learners. Leave the issue open, stable and unassigned. Keep solutions on learners’ forks. An upstream PR mentioning the exercise can block another contributor's submission. Changing the issue or moving the base during a run can invalidate its review.
-
-For a rehearsal, use a separate GitHub identity. Verify the new fork’s parent and the draft base on GitHub. A successful local run alone does not verify those public steps.
+When updating the starter, keep the exercise unsolved on `main`. A new upstream commit or a changed issue can invalidate an in-progress review. Rehearse with a separate account, check the fork’s parent and verify that the draft targets the fork’s own default branch.

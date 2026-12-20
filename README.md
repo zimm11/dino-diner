@@ -1,6 +1,8 @@
 # Pax’s Dino Diner
 
-Serve lunch to Pax, Kincaid, Cole and Mars. Then give DinoLine the open **Add a Hungry only filter to the diner** issue and review the result on your own fork.
+Serve lunch to Pax, Kincaid, Cole and Mars. Then give DinoLine [issue #1, Add a Hungry only filter to the diner](https://github.com/zimm11/dino-diner/issues/1).
+
+**Push your work and open your draft PR on your own fork.** This starter has pull requests disabled. Leave the exercise open for the next tester.
 
 ![Four hungry guests waiting for lunch at Pax's Dino Diner](tutorial/diner.webp)
 
@@ -8,10 +10,10 @@ Serve lunch to Pax, Kincaid, Cole and Mars. Then give DinoLine the open **Add a 
 
 Use Bash or Zsh on macOS with Git, DinoLine, DinoPax, Docker Sandboxes (`sbx`) and GitHub CLI (`gh`). Sign into a personal GitHub account that can fork the public upstream. The upstream owner needs a different account for this walkthrough.
 
-Replace `OWNER/dino-diner` with the repository shown above the **upstream** issue. Keep this terminal open for the later steps.
+Use the original repository below even if you are reading this on a fork. Keep this terminal open for the later steps.
 
 ```sh
-upstream=OWNER/dino-diner
+upstream=zimm11/dino-diner
 gh auth status
 dinoline project clone "$upstream" --relationship external --fork new --plan-only
 ```
@@ -61,13 +63,13 @@ Review the source and check command, then run the printed command with its exact
 
 ```sh
 dinoline workers status --project dino-diner --private
-gh issue list --repo "$upstream" --state open --search 'in:title "Hungry only"' --json number,title,url
+gh issue view 1 --repo "$upstream"
 ```
 
-Read the [exercise](tutorial/hungry-only.md) and the live issue. Replace `URL` below with the upstream issue URL or its number.
+Read the [acceptance criteria](https://github.com/zimm11/dino-diner/issues/1), then pass the upstream issue URL to DinoLine.
 
 ```sh
-dinoline plan dino-diner --issue URL
+dinoline plan dino-diner --issue https://github.com/zimm11/dino-diner/issues/1
 ```
 
 Verify the base commit and what goes to the model. Check that the plan covers the API, toggle and tests. Choose **Approve & build** when ready. Keep the approving terminal open for a hosted run.
@@ -82,7 +84,7 @@ dinoline review R-0001
 dinoline submit R-0001
 ```
 
-Inspect the local checks, findings and public diff. The last command previews publication. You can stop here. To publish, verify that **both branches are on your fork**, and that its default branch still matches the upstream base.
+Inspect the local checks, findings and public diff. The last command previews publication. You can stop here. To publish, verify that pull requests are enabled on your fork, **both branches are on your fork**, and its default branch still matches the upstream base.
 
 ```sh
 dinoline submit R-0001 --yes
