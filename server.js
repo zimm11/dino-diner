@@ -95,7 +95,7 @@ export function createDiner(filename = ':memory:') {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const server = createDiner(process.env.DINER_DB || 'diner.sqlite');
-  server.listen(3000, '0.0.0.0', () => console.log('Dino Diner listening on port 3000'));
+  server.listen(3000, '0.0.0.0', () => console.log('DinoDiner listening on port 3000'));
   process.once('SIGTERM', () => server.close());
   process.once('SIGINT', () => server.close());
 }

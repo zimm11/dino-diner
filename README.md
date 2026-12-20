@@ -1,10 +1,10 @@
-# Pax’s Dino Diner
+# Pax’s DinoDiner
 
 Serve lunch to Pax, Kincaid, Cole and Mars. Then give DinoLine [issue #1, Add a Hungry only filter to the diner](https://github.com/zimm11/dino-diner/issues/1).
 
 **Push your work and open your draft PR on your own fork.** This starter has pull requests disabled. Leave the exercise open for the next tester.
 
-![Four hungry guests waiting for lunch at Pax's Dino Diner](tutorial/diner.webp)
+![Four hungry guests waiting for lunch at Pax's DinoDiner](tutorial/diner.webp)
 
 ## 1. Fork and clone with DinoLine
 

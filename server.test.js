@@ -32,7 +32,9 @@ async function open(t, filename) {
 test('the page, artwork and health check load', async t => {
   const { request, json } = await open(t);
   assert.deepEqual(await json('/healthz'), { ok: true });
-  assert.match(await (await request('/')).text(), /Pax’s Dino Diner/);
+  const page = await (await request('/')).text();
+  assert.ok(page.includes('<title>Pax’s DinoDiner</title>'));
+  assert.match(page, /<h1>.*Pax’s.* DinoDiner<\/h1>/);
   for (const path of ['/app.js', '/style.css', '/icons.svg', '/pax.webp', '/paxysaurus.webp', '/dinosaurs.webp']) {
     const response = await request(path);
     assert.equal(response.status, 200, path);
