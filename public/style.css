@@ -57,9 +57,9 @@ header {
 .mascot img { width: 113%; margin-top: -8%; }
 h1 {
   font: 900 clamp(3rem, 5.7vw, 5.3rem)/1.07 var(--display);
-  letter-spacing: -.06em;
+  letter-spacing: -.026em;
   color: var(--tomato);
-  -webkit-text-stroke: .035em;
+  -webkit-text-stroke: .025em;
   text-shadow: 0 .035em #ffd56c, 0 .065em var(--ink);
 }
 h1 em { color: var(--teal); }
@@ -93,10 +93,10 @@ article {
   border-radius: 22px;
   box-shadow: 0 5px var(--ink);
 }
-[data-id="rex"]   { --tint: #dff1b9; --position: 0 0; }
-[data-id="poppy"] { --tint: #ffdfb7; --position: 100% 0; }
-[data-id="blue"]  { --tint: #c9ecf6; --position: 0 100%; }
-[data-id="plum"]  { --tint: #f6d8ec; --position: 100% 100%; }
+[data-id="pax"]     { --tint: #dff1b9; }
+[data-id="kincaid"] { --tint: #ffdfb7; --position: 100% 0; }
+[data-id="cole"]    { --tint: #c9ecf6; --position: 0 100%; }
+[data-id="mars"]    { --tint: #f6d8ec; --position: 96% 100%; }
 .portrait {
   background: radial-gradient(#28261a12 1px, transparent 1.3px) 0 0 / 8px 8px, var(--tint);
   border-bottom: var(--rule);
@@ -130,8 +130,8 @@ article {
   inset: 0;
   background: url(/dinosaurs.webp) var(--position) / 200% no-repeat;
 }
-[data-id="blue"] .dino::before { clip-path: inset(0 3% 0 0); }
-[data-id="plum"] .dino::before { background-position: 96% 100%; }
+[data-id="pax"] .dino::before { background: url(/paxysaurus.webp) center / contain no-repeat; }
+[data-id="cole"] .dino::before { clip-path: inset(0 3% 0 0); }
 .dino::after {
   content: '';
   position: absolute;
@@ -181,7 +181,8 @@ dialog::backdrop { background: #182a27a8; }
 dialog button { float: right; font-size: 2rem; line-height: 1; width: 2rem; }
 ol { padding-left: 1.25rem; margin-bottom: 0; }
 li { margin-top: .85rem; }
-pre { background: #f5e8cc; padding: .7rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre { background: #f5e8cc; padding: .7rem; overflow-x: auto; font-size: .84rem; }
+@media (max-width: 460px) { pre { font-size: .72rem; white-space: pre-wrap; } }
 @media (max-width: 900px) {
   main, footer { max-width: 650px; }
   #tables { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }

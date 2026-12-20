@@ -4,10 +4,10 @@ import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
 
 const dinosaurs = [
-  { id: 'rex', name: 'Rex', species: 'Tyrannosaurus', food: 'steak' },
-  { id: 'poppy', name: 'Poppy', species: 'Triceratops', food: 'corn' },
-  { id: 'blue', name: 'Blue', species: 'Brontosaurus', food: 'leaves' },
-  { id: 'plum', name: 'Plum', species: 'Stegosaurus', food: 'berries' },
+  { id: 'pax', name: 'Pax', species: 'Paxysaurus Rex', food: 'steak' },
+  { id: 'kincaid', name: 'Kincaid', species: 'Triceratops', food: 'corn' },
+  { id: 'cole', name: 'Cole', species: 'Brontosaurus', food: 'leaves' },
+  { id: 'mars', name: 'Mars', species: 'Stegosaurus', food: 'berries' },
 ];
 
 // The API and the page share one origin. Only these files are public.
@@ -16,6 +16,7 @@ const assets = new Map([
   ['style.css', 'text/css; charset=utf-8'],
   ['app.js', 'text/javascript; charset=utf-8'],
   ['dinosaurs.webp', 'image/webp'],
+  ['paxysaurus.webp', 'image/webp'],
   ['pax.webp', 'image/webp'],
   ['icons.svg', 'image/svg+xml'],
 ].map(([file, type]) => [
@@ -50,7 +51,9 @@ export function createDiner(filename = ':memory:') {
     }
 
     try {
-      const { pathname, search } = new URL('http://localhost' + req.url);
+      const url = URL.parse(req.url, 'http://localhost');
+      if (!url) return json(400, { error: 'Invalid URL' });
+      const { pathname, search } = url;
       const read = req.method === 'GET' || req.method === 'HEAD';
       const asset = assets.get(pathname);
       if (asset) {

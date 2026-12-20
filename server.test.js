@@ -33,7 +33,7 @@ test('the page, artwork and health check load', async t => {
   const { request, json } = await open(t);
   assert.deepEqual(await json('/healthz'), { ok: true });
   assert.match(await (await request('/')).text(), /Pax’s Dino Diner/);
-  for (const path of ['/app.js', '/style.css', '/icons.svg', '/pax.webp', '/dinosaurs.webp']) {
+  for (const path of ['/app.js', '/style.css', '/icons.svg', '/pax.webp', '/paxysaurus.webp', '/dinosaurs.webp']) {
     const response = await request(path);
     assert.equal(response.status, 200, path);
     assert.ok((await response.arrayBuffer()).byteLength > 0, path);
@@ -43,11 +43,11 @@ test('the page, artwork and health check load', async t => {
 test('serve once per dinosaur and reset the lunch shift', async t => {
   const { json } = await open(t);
   const initial = await json('/api/dinosaurs');
-  assert.deepEqual(initial.map(dino => dino.id), ['rex', 'poppy', 'blue', 'plum']);
+  assert.deepEqual(initial.map(dino => dino.name), ['Pax', 'Kincaid', 'Cole', 'Mars']);
   assert.ok(initial.every(dino => dino.fed === false && dino.food));
-  const served = await json('/api/dinosaurs/rex/meal', 'PUT');
+  const served = await json('/api/dinosaurs/pax/meal', 'PUT');
   assert.deepEqual(served, [{ ...initial[0], fed: true }, ...initial.slice(1)]);
-  assert.deepEqual(await json('/api/dinosaurs/rex/meal', 'PUT'), served);
+  assert.deepEqual(await json('/api/dinosaurs/pax/meal', 'PUT'), served);
   await Promise.all(initial.slice(1).map(dino => json('/api/dinosaurs/' + dino.id + '/meal', 'PUT')));
   assert.ok((await json('/api/dinosaurs')).every(dino => dino.fed));
   assert.deepEqual(await json('/api/meals', 'DELETE'), initial);
@@ -59,10 +59,11 @@ test('an order survives closing and reopening its database', async t => {
   t.after(() => rmSync(dir, { recursive: true }));
   const filename = join(dir, 'orders.sqlite');
   const diner = await open(t, filename);
-  const served = await diner.json('/api/dinosaurs/plum/meal', 'PUT');
+  const served = await diner.json('/api/dinosaurs/mars/meal', 'PUT');
   await diner.close();
   const next = await open(t, filename);
   assert.deepEqual(await next.json('/api/dinosaurs'), served);
+  await next.close();
 });
 
 test('invalid requests do not change orders or expose private files', async t => {
@@ -70,7 +71,7 @@ test('invalid requests do not change orders or expose private files', async t =>
   const initial = await json('/api/dinosaurs');
   for (const [path, method, status] of [
     ['/api/dinosaurs/ghost/meal', 'PUT', 404],
-    ['/api/dinosaurs/rex/meal', 'GET', 405],
+    ['/api/dinosaurs/pax/meal', 'GET', 405],
     ['/api/dinosaurs', 'POST', 405],
     ['/api/meals', 'GET', 405],
     ['/api/dinosaurs?unknown=x', 'GET', 400],
