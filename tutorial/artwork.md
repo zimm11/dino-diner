@@ -1,6 +1,6 @@
 # Artwork
 
-Pax is the Paxysaurus Rex from DinoPax and DinoLine. The avatar in `public/pax.webp` and the waving mascot in `public/paxysaurus.webp` come from the original project. See the [license](../LICENSE).
+Pax is the Paxysaurus Rex from PaxBox and PaxLine. The avatar in `public/pax.webp` and the waving mascot in `public/paxysaurus.webp` come from the original project. See the [license](../LICENSE).
 
 The other guests share a transparent illustration sheet in [public/dinosaurs.webp](../public/dinosaurs.webp), generated with the built-in image generator and encoded as WebP. The diner uses the original Pax artwork for the first table.
 

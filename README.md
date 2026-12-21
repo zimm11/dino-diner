@@ -1,101 +1,136 @@
 # Pax’s DinoDiner
 
-Serve lunch to Pax, Kincaid, Cole and Mars. Then give DinoLine [issue #1, Add a Hungry only filter to the diner](https://github.com/zimm11/dino-diner/issues/1).
+Serve lunch with **PaxBox** in an isolated developer VM. Then ask **PaxLine** to build [issue #1, Add a Hungry only filter to the diner](https://github.com/zimm11/dino-diner/issues/1). You can run the diner and its tests without a factory, a model account or a fork.
 
-**Push your work and open your draft PR on your own fork.** This starter has pull requests disabled. Leave the exercise open for the next tester.
+**If you publish, keep both branches of the draft on your own fork.** This starter has pull requests disabled. Leave the exercise open for the next tester.
 
 ![Four hungry guests waiting for lunch at Pax's DinoDiner](tutorial/diner.webp)
 
-## 1. Fork and clone with DinoLine
+## 1. Register the diner once
 
-Use Bash or Zsh on macOS with Git, DinoLine, DinoPax, Docker Sandboxes (`sbx`) and GitHub CLI (`gh`). Sign into a personal GitHub account that can fork the public upstream. The upstream owner needs a different account for this walkthrough.
+Use Git and Bash or Zsh on macOS. For the VM, start Docker Desktop with Docker Sandboxes (`sbx`) and run `paxbox doctor`. Choose **one** starting point. Both products share the registration. Keep this external checkout untrusted.
 
-Use the original repository below even if you are reading this on a fork. Keep this terminal open for the later steps.
+**Run the starter with PaxBox.** From an existing checkout, use `paxbox project add . dino-diner --relationship external`. To clone instead, use GitHub CLI (`gh`) and run the following on the Mac. Continue to step 2.
+
+```sh
+paxbox project clone zimm11/dino-diner --relationship external --local
+```
+
+**Try the full fork exercise.** Use PaxLine to clone instead. Sign in to `gh` with a personal account that can fork the public upstream. The upstream owner needs a different account. Use the original repository even if reading this on a fork.
 
 ```sh
 upstream=zimm11/dino-diner
 gh auth status
-dinoline project clone "$upstream" --relationship external --fork new --plan-only
+paxline project clone "$upstream" --relationship external --fork new --plan-only
 ```
 
 Check the proposed GitHub account and destination. To create the **public fork**, run the interactive command and review both prompts.
 
 ```sh
-dinoline project clone "$upstream" --relationship external --fork new
+paxline project clone "$upstream" --relationship external --fork new
 ```
 
 Check that `origin` is your same-name personal fork and `upstream` is the original repo. Keep the checkout untrusted. If you already have a fork, substitute `--fork YOUR_LOGIN/dino-diner` for `--fork new`. If GitHub is still creating the fork, verify it there before retrying.
 
-**Just trying DinoPax?** Use `dinopax project clone "$upstream" --relationship external --local` instead. For an existing local checkout, use `dinopax project add . dino-diner --relationship external` once. Either product can see the registration. You can stop after step 2.
-
-## 2. Run lunch service with DinoPax
+## 2. Run lunch service with PaxBox
 
 ```sh
-dinopax vm dino-diner --isolated
+paxbox vm dino-diner --isolated --plan-only
+paxbox vm dino-diner --isolated
 ```
 
-Review the checkout and commit. Inside the **VM** run the following command from the project root.
+Compare the checkout and commit in the preview before running the second command. This VM copies committed files, including any tracked secrets. Uncommitted changes on your Mac stay out. Inside the **VM** run the following command from the project root.
 
 ```sh
 docker compose up --build -d --wait
 ```
 
-The first build needs the official `node:22-alpine` image. If a pull is blocked, inspect the specific destinations with `dinopax network review dino-diner` on the Mac before retrying. The build runs the tests offline. There are no packages to install.
+The first build needs the official `node:22-alpine` image. If a pull is blocked, inspect the specific destinations with `paxbox network review dino-diner` on the Mac before retrying. The Dockerfile runs the Node suite offline. There are no packages to install. To see a fresh test run even if Docker cached the build, run this **inside the VM**.
+
+```sh
+docker compose --progress plain build --no-cache diner
+```
+
+Expect four passing starter tests covering the page and assets, meals and reset, SQLite persistence and invalid requests. They use temporary databases. The running diner keeps its own orders. After changing guest code, rerun the Compose startup command to serve the new image.
 
 Keep the guest open. In another **Mac terminal**, inspect the service and expose its port.
 
 ```sh
-dinopax vm services dino-diner
-dinopax expose dino-diner 3000
+paxbox vm services dino-diner
+paxbox expose dino-diner 3000
 ```
 
-Open the printed localhost address. Click **Serve steak** for Pax, then reload. You should see **1 of 4 served** and all four tables. Open **REST API** to see Pax’s `fed` value. The starter deliberately shows everyone.
+Check that `diner` is healthy, then open the printed localhost address. A port mapping alone does not verify the app. Click **Serve steak** for Pax, then reload. You should see **1 of 4 served** and all four tables. Open **REST API** to see Pax’s `fed` value. The starter deliberately shows everyone. Try **Reset tables** to restore **0 of 4 served**. To finish here, [stop the service](#stop-and-restart).
 
-## 3. Give DinoLine the upstream issue
+## 3. Give PaxLine the upstream issue
 
-Back in the first Mac terminal, run `dinoline init` once if you have not initialized a factory. Check the account and enable private work for the external checkout.
+Use a **Mac terminal** with the fork registration from step 1. Run `paxline init` once if you have not initialized a factory. Check the account and enable private work for the external checkout.
 
 ```sh
-dinoline project local dino-diner --repo "$upstream"
+paxline project local dino-diner --repo zimm11/dino-diner
 ```
 
 Review the source and check command, then run the printed command with its exact `--apply` digest. Use [worker setup](tutorial/workers.md) if this project lacks a private planner or offline check. No board is needed.
 
 ```sh
-dinoline workers status --project dino-diner --private
-gh issue view 1 --repo "$upstream"
+paxline workers status --project dino-diner --private
+gh issue view 1 --repo zimm11/dino-diner
 ```
 
-Read the [acceptance criteria](https://github.com/zimm11/dino-diner/issues/1), then pass the upstream issue URL to DinoLine.
+Compare the issue with the [saved acceptance criteria](tutorial/hungry-only.md), then give Planner the upstream issue.
 
 ```sh
-dinoline plan dino-diner --issue https://github.com/zimm11/dino-diner/issues/1
+paxline plan dino-diner --issue 1
 ```
 
 Verify the base commit and what goes to the model. Check that the plan covers the API, toggle and tests. Choose **Approve & build** when ready. Keep the approving terminal open for a hosted run.
 
-## 4. Review the draft on your fork
+## 4. Test the proposed change privately
 
 Use your actual run ID in place of `R-0001`.
 
 ```sh
-dinoline runs show R-0001 --diff
-dinoline review R-0001
-dinoline submit R-0001
+paxline runs show R-0001 --diff
+paxline review R-0001
 ```
 
-Inspect the local checks, findings and public diff. The last command previews publication. You can stop here. To publish, verify that pull requests are enabled on your fork, **both branches are on your fork**, and its default branch still matches the upstream base.
+Match the diff, test output and any review, QA or security findings to the same candidate commit. Look for new tests covering filtered, unfiltered, empty and invalid queries. Request another attempt with `paxline runs revise R-0001 "Cover repeated hungry parameters"` if needed. Review the resulting head again.
+
+To try an accepted change locally, replace `SHA` with the full reviewed commit. Preview the independent checkout before creating it.
 
 ```sh
-dinoline submit R-0001 --yes
-dinoline submit R-0001 --status
+paxline runs accept R-0001 --head SHA
+paxline runs handoff R-0001
+paxline runs handoff R-0001 --yes
+paxline takeover R-0001 --open
 ```
 
-Open the returned draft. Leave the upstream issue open for the next person. To try the result in a separate environment, accept the reviewed head with `dinoline runs accept R-0001 --head SHA`, preview `dinoline runs handoff R-0001`, then repeat with `--yes`. Register the returned directory under a fresh name in DinoPax and repeat step 2 with that name. Serve Pax and turn on **Hungry only**. Kincaid, Cole and Mars should remain.
+Review registration in PaxBox under a fresh name. Repeat step 2 with that name in a **new VM**. Check the new address before testing.
+
+- Serve Pax. Toggle **Hungry only** with the keyboard. Expect Kincaid, Cole and Mars at tables 02–04 and **1 of 4 served**. Uncheck it to see all four.
+- Turn it back on and serve the remaining guests. Each should disappear immediately. Check the empty state and reset to four hungry guests.
+- Compare `/api/dinosaurs` with `/api/dinosaurs?hungry=true` on the new address. Invalid or repeated parameters must return 400.
+
+After committing any edits in the returned checkout, preview `paxline recheck R-0001`. Apply the printed digest only after reviewing the new revision and offline Check. The original review still describes the original candidate.
+
+## 5. Optional draft on your fork
+
+```sh
+paxline submit R-0001
+```
+
+Inspect the proposed public diff and destination for the original run. Edits in a handoff stay separate. You can stop at this preview. To publish, verify that pull requests are enabled on your fork, **both branches are on your fork**, and its default branch still matches the upstream base.
+
+```sh
+paxline submit R-0001 --yes
+paxline submit R-0001 --status
+```
+
+Open the returned draft. Leave the upstream issue open for the next person.
 
 ## Stop and restart
 
-Run `docker compose down` inside the guest. The `orders` volume holds this diner's SQLite database across restarts. **Reset tables** clears the orders. To retire the whole guest and its data, save any edits first and review `dinopax vm delete dino-diner --plan-only` on the Mac.
+Run `docker compose down` inside each guest, then `exit`. Exiting alone leaves the VM in place. Reconnect from the Mac with `paxbox vm enter dino-diner` and repeat the Compose startup command. The `orders` volume holds this diner's SQLite database across restarts. **Reset tables** clears the orders. To retire the whole guest and its data, save any edits first and review `paxbox vm delete dino-diner --plan-only` on the Mac.
 
 ## Inside the diner
 
